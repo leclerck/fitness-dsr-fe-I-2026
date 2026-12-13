@@ -184,8 +184,14 @@ export default function NuevoEntrenamientoPage() {
                 className="grid gap-3 rounded-md border border-slate-200 p-3 sm:grid-cols-[1fr_7rem_auto]"
               >
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-600">Ejercicio</label>
+                  <label
+                    htmlFor={`ejercicio-${index}`}
+                    className="mb-1 block text-xs font-medium text-slate-600"
+                  >
+                    Ejercicio
+                  </label>
                   <select
+                    id={`ejercicio-${index}`}
                     required
                     value={fila.ejercicioId}
                     onChange={(e) => updateFila(index, { ejercicioId: e.target.value })}
@@ -199,10 +205,14 @@ export default function NuevoEntrenamientoPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-600">
+                  <label
+                    htmlFor={`repeticiones-${index}`}
+                    className="mb-1 block text-xs font-medium text-slate-600"
+                  >
                     Repeticiones
                   </label>
                   <input
+                    id={`repeticiones-${index}`}
                     type="number"
                     min="1"
                     required
