@@ -9,7 +9,11 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "jest",
-    "test:coverage": "jest --coverage --watchAll=false"
+    "test:coverage": "jest --coverage --watchAll=false",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "dev:e2e": "vite --host 127.0.0.1 --port 5173",
+    "test:e2e": "start-server-and-test dev:e2e http://127.0.0.1:5173 cy:run"
   },
   "dependencies": {
     "@apollo/client": "^4.3.11",
@@ -36,6 +40,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "babel-jest": "^29.7.0",
     "babel-plugin-react-compiler": "^1.0.0",
+    "cypress": "^16.5.1",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
@@ -44,6 +49,7 @@
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
     "msw": "^2.7.5",
+    "start-server-and-test": "^3.0.13",
     "tailwindcss": "^4.3.5",
     "undici": "^8.14.1",
     "vite": "^8.4.0"
