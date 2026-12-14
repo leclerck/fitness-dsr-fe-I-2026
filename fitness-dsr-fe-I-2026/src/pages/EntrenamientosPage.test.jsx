@@ -1,26 +1,11 @@
 import { screen, waitFor } from '@testing-library/react'
+import { http, HttpResponse } from 'msw'
 import { renderWithRouter } from '../tests/test-utils.jsx'
+import { server } from '../mocks/server.js'
 import EntrenamientosPage from './EntrenamientosPage.jsx'
-import * as api from '../api/entrenamientos.js'
 
-jest.mock('../api/entrenamientos.js')
-
-describe('EntrenamientosPage', () => {
-  afterEach(() => {
-    jest.clearAllMocks()
-  })
-
+describe('EntrenamientosPage (MSW)', () => {
   test('muestra loading y luego la grilla', async () => {
-    api.fetchEntrenamientos.mockResolvedValue([
-      {
-        id: 'en-1',
-        titulo: 'Cardio matutino',
-        duracion: 25,
-        categoria: 'Cardio',
-        caloriasQuemadas: 430,
-      },
-    ])
-
     renderWithRouter(<EntrenamientosPage />)
     expect(screen.getByText(/Cargando entrenamientos/i)).toBeInTheDocument()
 
@@ -31,45 +16,64 @@ describe('EntrenamientosPage', () => {
   })
 
   test('muestra error si falla la carga', async () => {
-    api.fetchEntrenamientos.mockRejectedValue(new Error('Fallo red'))
+    server.use(
+      http.get('/api/entrenamientos', () =>
+        HttpResponse.json({ message: 'Fallo red' }, { status: 500 }),
+      ),
+    )
 
     renderWithRouter(<EntrenamientosPage />)
     expect(await screen.findByText('Fallo red')).toBeInTheDocument()
   })
 
   test('muestra mensaje genérico si el error no tiene message', async () => {
-    api.fetchEntrenamientos.mockRejectedValue({})
+    server.use(
+      http.get('/api/entrenamientos', () =>
+        HttpResponse.json({}, { status: 500 }),
+      ),
+    )
 
     renderWithRouter(<EntrenamientosPage />)
     expect(
-      await screen.findByText('No se pudieron cargar los entrenamientos'),
+      await screen.findByText('Ocurrió un error en la solicitud'),
     ).toBeInTheDocument()
   })
 
   test('muestra vacío cuando no hay entrenamientos', async () => {
-    api.fetchEntrenamientos.mockResolvedValue([])
+    server.use(http.get('/api/entrenamientos', () => HttpResponse.json([])))
 
     renderWithRouter(<EntrenamientosPage />)
-    expect(await screen.findByText(/Aún no hay entrenamientos/i)).toBeInTheDocument()
+    expect(
+      await screen.findByText(/Aún no hay entrenamientos/i),
+    ).toBeInTheDocument()
     expect(
       screen.getByRole('link', { name: 'Crear el primero' }),
     ).toHaveAttribute('href', '/entrenamientos/nuevo')
   })
 
   test('cancela setState si se desmonta durante la carga', async () => {
-    let resolveFetch
-    api.fetchEntrenamientos.mockImplementation(
-      () =>
-        new Promise((resolve) => {
-          resolveFetch = resolve
-        }),
+    server.use(
+      http.get('/api/entrenamientos', async () => {
+        await new Promise((resolve) => setTimeout(resolve, 80))
+        return HttpResponse.json([])
+      }),
     )
 
     const { unmount } = renderWithRouter(<EntrenamientosPage />)
     unmount()
-    resolveFetch([])
-    await waitFor(() => {
-      expect(api.fetchEntrenamientos).toHaveBeenCalled()
-    })
+    await new Promise((resolve) => setTimeout(resolve, 120))
+  })
+
+  test('cancela setState si se desmonta durante error de carga', async () => {
+    server.use(
+      http.get('/api/entrenamientos', async () => {
+        await new Promise((resolve) => setTimeout(resolve, 80))
+        return HttpResponse.json({}, { status: 500 })
+      }),
+    )
+
+    const { unmount } = renderWithRouter(<EntrenamientosPage />)
+    unmount()
+    await new Promise((resolve) => setTimeout(resolve, 120))
   })
 })

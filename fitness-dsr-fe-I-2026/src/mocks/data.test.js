@@ -6,6 +6,14 @@ import {
   CATEGORIAS,
 } from './data.js'
 
+/**
+ * Pruebas de los mocks de data.
+ * Verifica que se exporten las categorías válidas.
+ * Verifica que se obtengan los ejercicios y entrenamientos.
+ * Verifica que se creen entrenamientos y ejercicios.
+ * Verifica que se devuelvan errores si los datos son inválidos.
+ * Verifica que se devuelvan errores si los datos no existen.
+ */
 describe('mocks/data', () => {
   test('exporta categorías válidas', () => {
     expect(CATEGORIAS).toEqual(['Cardio', 'Fuerza', 'Movilidad'])

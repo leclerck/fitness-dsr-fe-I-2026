@@ -13,14 +13,18 @@ async function enableMocking() {
   })
 }
 
-enableMocking().then(() => {
-  createRoot(document.getElementById('root')).render(
-    <StrictMode>
-      <ApolloProvider client={apolloClient}>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </ApolloProvider>
-    </StrictMode>,
-  )
-})
+enableMocking()
+  .then(() => {
+    createRoot(document.getElementById('root')).render(
+      <StrictMode>
+        <ApolloProvider client={apolloClient}>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </ApolloProvider>
+      </StrictMode>,
+    )
+  })
+  .catch((error) => {
+    console.error('No se pudo iniciar la app:', error)
+  })

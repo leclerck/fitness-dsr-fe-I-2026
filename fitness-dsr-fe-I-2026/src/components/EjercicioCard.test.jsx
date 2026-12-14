@@ -1,6 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import EjercicioCard from './EjercicioCard.jsx'
 
+/**
+ * Pruebas del componente EjercicioCard.
+ * Verifica que se muestre el nombre, repeticiones y calorías.
+ */
 describe('EjercicioCard', () => {
   test('muestra nombre, reps y calorías', () => {
     render(

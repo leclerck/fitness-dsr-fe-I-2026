@@ -15,15 +15,16 @@ module.exports = {
     '\\.(css|less|scss)$': 'identity-obj-proxy',
   },
   transform: {
-    '^.+\\.(js|jsx)$': 'babel-jest',
+    '^.+\\.(js|jsx|mjs)$': 'babel-jest',
   },
   transformIgnorePatterns: [
-    '/node_modules/(?!(@apollo/client|ts-invariant|zen-observable-ts|graphql)/)',
+    '/node_modules/(?!(@apollo/client|ts-invariant|zen-observable-ts|graphql|msw|@mswjs|until-async|@open-draft)/)',
   ],
   collectCoverageFrom: [
     'src/**/*.{js,jsx}',
     '!src/main.jsx',
     '!src/mocks/browser.js',
+    '!src/mocks/server.js',
     '!src/tests/**',
     '!src/**/*.test.{js,jsx}',
     '!src/assets/**',

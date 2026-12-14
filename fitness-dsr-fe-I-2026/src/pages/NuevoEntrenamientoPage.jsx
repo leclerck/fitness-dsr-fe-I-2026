@@ -33,7 +33,7 @@ export default function NuevoEntrenamientoPage() {
         }
       } catch (err) {
         if (!cancelled) {
-          setCatalogoError(err.message || 'No se pudo cargar el catálogo de ejercicios')
+          setCatalogoError(err.message)
         }
       } finally {
         if (!cancelled) setLoadingCatalogo(false)
@@ -87,7 +87,7 @@ export default function NuevoEntrenamientoPage() {
       })
       navigate(`/entrenamientos/${created.id}`)
     } catch (err) {
-      setFormError(err.message || 'No se pudo crear el entrenamiento')
+      setFormError(err.message)
     } finally {
       setSubmitting(false)
     }
@@ -225,8 +225,10 @@ export default function NuevoEntrenamientoPage() {
                   <button
                     type="button"
                     onClick={() => removeFila(index)}
-                    disabled={filas.length === 1}
-                    className="rounded-md px-3 py-2 text-sm text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                    aria-disabled={filas.length === 1}
+                    className={`rounded-md px-3 py-2 text-sm text-red-600 hover:bg-red-50 ${
+                      filas.length === 1 ? 'cursor-not-allowed opacity-40' : ''
+                    }`}
                   >
                     Quitar
                   </button>

@@ -2,6 +2,10 @@ import { screen } from '@testing-library/react'
 import { renderWithRouter } from '../tests/test-utils.jsx'
 import EntrenamientoCard from './EntrenamientoCard.jsx'
 
+/**
+ * Pruebas del componente EntrenamientoCard.
+ * Verifica que se muestre los datos del entrenamiento y el enlace al detalle.
+ */
 describe('EntrenamientoCard', () => {
   test('renderiza datos y enlace al detalle', () => {
     renderWithRouter(

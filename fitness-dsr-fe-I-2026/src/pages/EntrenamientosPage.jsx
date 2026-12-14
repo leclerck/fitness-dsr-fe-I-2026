@@ -18,7 +18,7 @@ export default function EntrenamientosPage() {
         const data = await fetchEntrenamientos()
         if (!cancelled) setEntrenamientos(data)
       } catch (err) {
-        if (!cancelled) setError(err.message || 'No se pudieron cargar los entrenamientos')
+        if (!cancelled) setError(err.message)
       } finally {
         if (!cancelled) setLoading(false)
       }

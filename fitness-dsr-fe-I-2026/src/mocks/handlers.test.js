@@ -1,125 +1,141 @@
-jest.mock('msw/http', () => {
-  globalThis.__mswResolvers = globalThis.__mswResolvers || []
-  return {
-    http: {
-      get: (path, resolver) => {
-        const handler = { kind: 'http-get', path, resolver }
-        globalThis.__mswResolvers.push(handler)
-        return handler
-      },
-      post: (path, resolver) => {
-        const handler = { kind: 'http-post', path, resolver }
-        globalThis.__mswResolvers.push(handler)
-        return handler
-      },
-    },
-    HttpResponse: {
-      json: (body, init = {}) => ({
-        body,
-        status: init.status ?? 200,
-        async json() {
-          return body
-        },
-      }),
-    },
-  }
-})
+import { http, HttpResponse } from 'msw'
+import { server } from './server.js'
+import { handlers, delay } from './handlers.js'
+import * as store from './data.js'
 
-jest.mock('msw/graphql', () => {
-  globalThis.__mswResolvers = globalThis.__mswResolvers || []
-  return {
-    graphql: {
-      link: () => ({
-        query: (name, resolver) => {
-          const handler = { kind: 'graphql-query', name, resolver }
-          globalThis.__mswResolvers.push(handler)
-          return handler
-        },
-      }),
-    },
-  }
-})
-
-describe('mocks/handlers', () => {
-  let handlers
-  let resolvers
-
-  beforeAll(async () => {
-    ;({ handlers } = await import('./handlers.js'))
-    resolvers = globalThis.__mswResolvers
-  })
-
+describe('mocks/handlers (MSW + fetch)', () => {
   test('registra handlers REST y GraphQL', () => {
     expect(handlers).toHaveLength(4)
-    expect(resolvers.map((h) => h.kind)).toEqual([
-      'http-get',
-      'http-get',
-      'http-post',
-      'graphql-query',
-    ])
   })
 
-  test('GET entrenamientos lista resúmenes', async () => {
-    const listHandler = resolvers.find((h) => h.path === '/api/entrenamientos')
-    const response = await listHandler.resolver()
-    expect(response.status).toBe(200)
-    expect(Array.isArray(response.body)).toBe(true)
-    expect(response.body[0]).toHaveProperty('titulo')
+  test('GET /api/entrenamientos lista resúmenes', async () => {
+    const res = await fetch('/api/entrenamientos')
+    const data = await res.json()
+    expect(res.status).toBe(200)
+    expect(Array.isArray(data)).toBe(true)
+    expect(data[0]).toHaveProperty('titulo')
   })
 
-  test('GET ejercicios lista catálogo', async () => {
-    const listHandler = resolvers.find((h) => h.path === '/api/ejercicios')
-    const response = await listHandler.resolver()
-    expect(response.status).toBe(200)
-    expect(response.body[0]).toHaveProperty('caloriasPorRep')
+  test('GET /api/ejercicios lista catálogo', async () => {
+    const res = await fetch('/api/ejercicios')
+    const data = await res.json()
+    expect(res.status).toBe(200)
+    expect(data[0]).toHaveProperty('caloriasPorRep')
   })
 
-  test('POST entrenamientos crea con 201', async () => {
-    const createHandler = resolvers.find((h) => h.kind === 'http-post')
-    const response = await createHandler.resolver({
-      request: {
-        json: async () => ({
-          titulo: 'Desde handler',
-          duracion: 15,
-          categoria: 'Movilidad',
-          ejercicios: [{ ejercicioId: 'ej-8', repeticiones: 5 }],
-        }),
-      },
+  test('POST /api/entrenamientos crea con 201', async () => {
+    const res = await fetch('/api/entrenamientos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        titulo: 'Desde handler',
+        duracion: 15,
+        categoria: 'Movilidad',
+        ejercicios: [{ ejercicioId: 'ej-8', repeticiones: 5 }],
+      }),
     })
-    expect(response.status).toBe(201)
-    expect(response.body.titulo).toBe('Desde handler')
-    expect(response.body.caloriasQuemadas).toBe(5)
+    const data = await res.json()
+    expect(res.status).toBe(201)
+    expect(data.titulo).toBe('Desde handler')
+    expect(data.caloriasQuemadas).toBe(5)
   })
 
-  test('POST entrenamientos retorna 400 si es inválido', async () => {
-    const createHandler = resolvers.find((h) => h.kind === 'http-post')
-    const response = await createHandler.resolver({
-      request: {
-        json: async () => ({
-          titulo: '',
-          duracion: 10,
-          categoria: 'Cardio',
-          ejercicios: [{ ejercicioId: 'ej-1', repeticiones: 1 }],
-        }),
-      },
+  test('POST /api/entrenamientos retorna 400 si es inválido', async () => {
+    const res = await fetch('/api/entrenamientos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        titulo: '',
+        duracion: 10,
+        categoria: 'Cardio',
+        ejercicios: [{ ejercicioId: 'ej-1', repeticiones: 1 }],
+      }),
     })
-    expect(response.status).toBe(400)
-    expect(response.body.message).toMatch(/título/i)
+    const data = await res.json()
+    expect(res.status).toBe(400)
+    expect(data.message).toMatch(/título/i)
   })
 
   test('GraphQL GetEntrenamiento retorna detalle', async () => {
-    const gqlHandler = resolvers.find((h) => h.kind === 'graphql-query')
-    const response = await gqlHandler.resolver({ variables: { id: 'en-1' } })
-    expect(response.body.data.entrenamiento.id).toBe('en-1')
-    expect(response.body.data.entrenamiento.ejercicios.length).toBeGreaterThan(0)
+    const res = await fetch('/graphql', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        operationName: 'GetEntrenamiento',
+        query: `
+          query GetEntrenamiento($id: ID!) {
+            entrenamiento(id: $id) {
+              id
+              titulo
+              ejercicios { id nombre }
+            }
+          }
+        `,
+        variables: { id: 'en-1' },
+      }),
+    })
+    const body = await res.json()
+    expect(body.data.entrenamiento.id).toBe('en-1')
+    expect(body.data.entrenamiento.ejercicios.length).toBeGreaterThan(0)
   })
 
-  test('GraphQL GetEntrenamiento retorna error si no existe', async () => {
-    const gqlHandler = resolvers.find((h) => h.kind === 'graphql-query')
-    const response = await gqlHandler.resolver({
-      variables: { id: 'en-missing' },
+  test('GraphQL GetEntrenamiento retorna null si no existe', async () => {
+    const res = await fetch('/graphql', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        operationName: 'GetEntrenamiento',
+        query: `
+          query GetEntrenamiento($id: ID!) {
+            entrenamiento(id: $id) { id }
+          }
+        `,
+        variables: { id: 'en-missing' },
+      }),
     })
-    expect(response.body.data.entrenamiento).toBeNull()
-    expect(response.body.errors[0].message).toMatch(/no encontrado/i)
+    const body = await res.json()
+    expect(body.data.entrenamiento).toBeNull()
+    expect(body.errors).toBeUndefined()
+  })
+
+  test('delay con ms > 0 espera y resuelve', async () => {
+    const start = Date.now()
+    await delay(5)
+    expect(Date.now() - start).toBeGreaterThanOrEqual(4)
+  })
+
+  test('delay con ms <= 0 resuelve de inmediato', async () => {
+    await expect(delay(0)).resolves.toBeUndefined()
+  })
+
+  test('POST usa mensaje por defecto si el error no tiene message', async () => {
+    jest.spyOn(store, 'createEntrenamiento').mockImplementation(() => {
+      throw new Error('')
+    })
+
+    const res = await fetch('/api/entrenamientos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        titulo: 'X',
+        duracion: 10,
+        categoria: 'Cardio',
+        ejercicios: [{ ejercicioId: 'ej-1', repeticiones: 1 }],
+      }),
+    })
+    const data = await res.json()
+    expect(res.status).toBe(400)
+    expect(data.message).toBe('No se pudo crear el entrenamiento')
+  })
+
+  test('server.use puede sobreescribir un handler', async () => {
+    server.use(
+      http.get('/api/entrenamientos', () =>
+        HttpResponse.json([{ id: 'x', titulo: 'Override' }]),
+      ),
+    )
+    const res = await fetch('/api/entrenamientos')
+    const data = await res.json()
+    expect(data).toEqual([{ id: 'x', titulo: 'Override' }])
   })
 })

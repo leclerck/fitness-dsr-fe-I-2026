@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1797205566735" clover="3.2.0">
-  <project timestamp="1797205566735" name="All files">
-    <metrics statements="155" coveredstatements="155" conditionals="80" coveredconditionals="73" methods="59" coveredmethods="59" elements="294" coveredelements="287" complexity="0" loc="155" ncloc="155" packages="6" files="12" classes="12"/>
+<coverage generated="1797210964416" clover="3.2.0">
+  <project timestamp="1797210964417" name="All files">
+    <metrics statements="159" coveredstatements="159" conditionals="81" coveredconditionals="79" methods="61" coveredmethods="61" elements="301" coveredelements="299" complexity="0" loc="159" ncloc="159" packages="6" files="12" classes="12"/>
     <package name="src">
       <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
       <file name="App.jsx" path="C:\Users\Vale\Documents\bimestre_7\frontend_II\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\src\App.jsx">
@@ -13,17 +13,17 @@
       <metrics statements="12" coveredstatements="12" conditionals="4" coveredconditionals="4" methods="5" coveredmethods="5"/>
       <file name="entrenamientos.js" path="C:\Users\Vale\Documents\bimestre_7\frontend_II\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\src\api\entrenamientos.js">
         <metrics statements="11" coveredstatements="11" conditionals="4" coveredconditionals="4" methods="5" coveredmethods="5"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="3" count="6" type="cond" truecount="2" falsecount="0"/>
-        <line num="4" count="3" type="cond" truecount="2" falsecount="0"/>
-        <line num="5" count="3" type="stmt"/>
-        <line num="7" count="3" type="stmt"/>
-        <line num="11" count="2" type="stmt"/>
-        <line num="12" count="2" type="stmt"/>
-        <line num="16" count="2" type="stmt"/>
-        <line num="17" count="2" type="stmt"/>
-        <line num="21" count="2" type="stmt"/>
-        <line num="26" count="2" type="stmt"/>
+        <line num="2" count="29" type="stmt"/>
+        <line num="3" count="29" type="cond" truecount="2" falsecount="0"/>
+        <line num="4" count="11" type="cond" truecount="2" falsecount="0"/>
+        <line num="5" count="11" type="stmt"/>
+        <line num="7" count="18" type="stmt"/>
+        <line num="11" count="10" type="stmt"/>
+        <line num="12" count="10" type="stmt"/>
+        <line num="16" count="14" type="stmt"/>
+        <line num="17" count="14" type="stmt"/>
+        <line num="21" count="5" type="stmt"/>
+        <line num="26" count="5" type="stmt"/>
       </file>
       <file name="queries.js" path="C:\Users\Vale\Documents\bimestre_7\frontend_II\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\src\api\queries.js">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
@@ -41,14 +41,14 @@
       <metrics statements="6" coveredstatements="6" conditionals="2" coveredconditionals="2" methods="3" coveredmethods="3"/>
       <file name="EjercicioCard.jsx" path="C:\Users\Vale\Documents\bimestre_7\frontend_II\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\src\components\EjercicioCard.jsx">
         <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-        <line num="2" count="4" type="stmt"/>
-        <line num="4" count="4" type="stmt"/>
+        <line num="2" count="8" type="stmt"/>
+        <line num="4" count="8" type="stmt"/>
       </file>
       <file name="EntrenamientoCard.jsx" path="C:\Users\Vale\Documents\bimestre_7\frontend_II\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\src\components\EntrenamientoCard.jsx">
         <metrics statements="3" coveredstatements="3" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
         <line num="3" count="3" type="stmt"/>
-        <line num="10" count="4" type="stmt"/>
-        <line num="12" count="4" type="stmt"/>
+        <line num="10" count="12" type="stmt"/>
+        <line num="12" count="12" type="stmt"/>
       </file>
       <file name="Layout.jsx" path="C:\Users\Vale\Documents\bimestre_7\frontend_II\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\src\components\Layout.jsx">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
@@ -56,57 +56,61 @@
       </file>
     </package>
     <package name="src.mocks">
-      <metrics statements="41" coveredstatements="41" conditionals="22" coveredconditionals="21" methods="16" coveredmethods="16"/>
+      <metrics statements="45" coveredstatements="45" conditionals="27" coveredconditionals="26" methods="18" coveredmethods="18"/>
       <file name="data.js" path="C:\Users\Vale\Documents\bimestre_7\frontend_II\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\src\mocks\data.js">
         <metrics statements="28" coveredstatements="28" conditionals="18" coveredconditionals="18" methods="12" coveredmethods="12"/>
-        <line num="1" count="2" type="stmt"/>
-        <line num="3" count="2" type="stmt"/>
-        <line num="17" count="13" type="stmt"/>
-        <line num="18" count="163" type="stmt"/>
-        <line num="19" count="30" type="cond" truecount="2" falsecount="0"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="3" count="12" type="stmt"/>
+        <line num="17" count="65" type="stmt"/>
+        <line num="18" count="875" type="stmt"/>
+        <line num="19" count="162" type="cond" truecount="2" falsecount="0"/>
         <line num="20" count="1" type="stmt"/>
-        <line num="22" count="29" type="stmt"/>
-        <line num="23" count="29" type="stmt"/>
-        <line num="34" count="29" type="stmt"/>
-        <line num="38" count="13" type="stmt"/>
-        <line num="39" count="12" type="stmt"/>
-        <line num="49" count="2" type="stmt"/>
-        <line num="106" count="23" type="stmt"/>
-        <line num="116" count="2" type="stmt"/>
-        <line num="120" count="4" type="stmt"/>
-        <line num="124" count="15" type="cond" truecount="2" falsecount="0"/>
-        <line num="128" count="8" type="stmt"/>
-        <line num="130" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="22" count="161" type="stmt"/>
+        <line num="23" count="161" type="stmt"/>
+        <line num="34" count="161" type="stmt"/>
+        <line num="38" count="65" type="stmt"/>
+        <line num="39" count="64" type="stmt"/>
+        <line num="49" count="12" type="stmt"/>
+        <line num="106" count="40" type="stmt"/>
+        <line num="116" count="10" type="stmt"/>
+        <line num="120" count="7" type="stmt"/>
+        <line num="124" count="22" type="cond" truecount="2" falsecount="0"/>
+        <line num="128" count="10" type="stmt"/>
+        <line num="130" count="10" type="cond" truecount="2" falsecount="0"/>
         <line num="131" count="2" type="stmt"/>
-        <line num="133" count="6" type="cond" truecount="4" falsecount="0"/>
+        <line num="133" count="8" type="cond" truecount="4" falsecount="0"/>
         <line num="134" count="1" type="stmt"/>
-        <line num="136" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="136" count="7" type="cond" truecount="2" falsecount="0"/>
         <line num="137" count="1" type="stmt"/>
-        <line num="139" count="4" type="cond" truecount="4" falsecount="0"/>
+        <line num="139" count="6" type="cond" truecount="4" falsecount="0"/>
         <line num="140" count="1" type="stmt"/>
-        <line num="143" count="3" type="stmt"/>
-        <line num="149" count="2" type="stmt"/>
-        <line num="150" count="2" type="stmt"/>
+        <line num="143" count="5" type="stmt"/>
+        <line num="149" count="4" type="stmt"/>
+        <line num="150" count="4" type="stmt"/>
       </file>
       <file name="handlers.js" path="C:\Users\Vale\Documents\bimestre_7\frontend_II\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\src\mocks\handlers.js">
-        <metrics statements="13" coveredstatements="13" conditionals="4" coveredconditionals="3" methods="4" coveredmethods="4"/>
-        <line num="10" count="1" type="stmt"/>
-        <line num="12" count="1" type="stmt"/>
-        <line num="14" count="1" type="stmt"/>
-        <line num="18" count="1" type="stmt"/>
-        <line num="22" count="2" type="stmt"/>
-        <line num="23" count="2" type="stmt"/>
-        <line num="24" count="2" type="stmt"/>
-        <line num="25" count="1" type="stmt"/>
-        <line num="27" count="1" type="stmt"/>
-        <line num="35" count="2" type="stmt"/>
-        <line num="36" count="2" type="cond" truecount="2" falsecount="0"/>
-        <line num="37" count="1" type="stmt"/>
-        <line num="47" count="1" type="stmt"/>
+        <metrics statements="17" coveredstatements="17" conditionals="9" coveredconditionals="8" methods="6" coveredmethods="6"/>
+        <line num="4" count="12" type="cond" truecount="1" falsecount="1"/>
+        <line num="8" count="15" type="cond" truecount="2" falsecount="0"/>
+        <line num="9" count="1" type="stmt"/>
+        <line num="16" count="12" type="stmt"/>
+        <line num="18" count="4" type="stmt"/>
+        <line num="19" count="4" type="stmt"/>
+        <line num="23" count="9" type="stmt"/>
+        <line num="24" count="9" type="stmt"/>
+        <line num="28" count="5" type="stmt"/>
+        <line num="29" count="5" type="stmt"/>
+        <line num="30" count="5" type="stmt"/>
+        <line num="31" count="3" type="stmt"/>
+        <line num="33" count="2" type="stmt"/>
+        <line num="41" count="5" type="stmt"/>
+        <line num="42" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="45" count="2" type="stmt"/>
+        <line num="50" count="3" type="stmt"/>
       </file>
     </package>
     <package name="src.pages">
-      <metrics statements="94" coveredstatements="94" conditionals="52" coveredconditionals="46" methods="34" coveredmethods="34"/>
+      <metrics statements="94" coveredstatements="94" conditionals="48" coveredconditionals="47" methods="34" coveredmethods="34"/>
       <file name="EntrenamientoDetailPage.jsx" path="C:\Users\Vale\Documents\bimestre_7\frontend_II\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\src\pages\EntrenamientoDetailPage.jsx">
         <metrics statements="12" coveredstatements="12" conditionals="8" coveredconditionals="8" methods="2" coveredmethods="2"/>
         <line num="6" count="2" type="stmt"/>
@@ -120,72 +124,72 @@
         <line num="37" count="4" type="cond" truecount="2" falsecount="0"/>
         <line num="38" count="1" type="stmt"/>
         <line num="50" count="3" type="stmt"/>
-        <line num="79" count="3" type="stmt"/>
+        <line num="79" count="7" type="stmt"/>
       </file>
       <file name="EntrenamientosPage.jsx" path="C:\Users\Vale\Documents\bimestre_7\frontend_II\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\src\pages\EntrenamientosPage.jsx">
-        <metrics statements="23" coveredstatements="23" conditionals="14" coveredconditionals="13" methods="5" coveredmethods="5"/>
-        <line num="7" count="13" type="stmt"/>
-        <line num="8" count="13" type="stmt"/>
-        <line num="9" count="13" type="stmt"/>
-        <line num="11" count="13" type="stmt"/>
-        <line num="12" count="7" type="stmt"/>
-        <line num="15" count="7" type="stmt"/>
-        <line num="16" count="7" type="stmt"/>
-        <line num="17" count="7" type="stmt"/>
-        <line num="18" count="7" type="stmt"/>
+        <metrics statements="23" coveredstatements="23" conditionals="12" coveredconditionals="12" methods="5" coveredmethods="5"/>
+        <line num="7" count="14" type="stmt"/>
+        <line num="8" count="14" type="stmt"/>
+        <line num="9" count="14" type="stmt"/>
+        <line num="11" count="14" type="stmt"/>
+        <line num="12" count="8" type="stmt"/>
+        <line num="15" count="8" type="stmt"/>
+        <line num="16" count="8" type="stmt"/>
+        <line num="17" count="8" type="stmt"/>
+        <line num="18" count="8" type="stmt"/>
         <line num="19" count="5" type="cond" truecount="2" falsecount="0"/>
-        <line num="21" count="2" type="cond" truecount="3" falsecount="1"/>
-        <line num="23" count="7" type="cond" truecount="2" falsecount="0"/>
-        <line num="27" count="7" type="stmt"/>
-        <line num="28" count="7" type="stmt"/>
-        <line num="29" count="7" type="stmt"/>
-        <line num="33" count="13" type="cond" truecount="2" falsecount="0"/>
-        <line num="34" count="7" type="stmt"/>
+        <line num="21" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="23" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="27" count="8" type="stmt"/>
+        <line num="28" count="8" type="stmt"/>
+        <line num="29" count="8" type="stmt"/>
+        <line num="33" count="14" type="cond" truecount="2" falsecount="0"/>
+        <line num="34" count="8" type="stmt"/>
         <line num="37" count="6" type="cond" truecount="2" falsecount="0"/>
         <line num="38" count="2" type="stmt"/>
         <line num="45" count="4" type="cond" truecount="2" falsecount="0"/>
         <line num="46" count="2" type="stmt"/>
         <line num="59" count="2" type="stmt"/>
-        <line num="67" count="2" type="stmt"/>
+        <line num="67" count="10" type="stmt"/>
       </file>
       <file name="NuevoEntrenamientoPage.jsx" path="C:\Users\Vale\Documents\bimestre_7\frontend_II\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\fitness-dsr-fe-I-2026\src\pages\NuevoEntrenamientoPage.jsx">
-        <metrics statements="59" coveredstatements="59" conditionals="30" coveredconditionals="25" methods="27" coveredmethods="27"/>
+        <metrics statements="59" coveredstatements="59" conditionals="28" coveredconditionals="27" methods="27" coveredmethods="27"/>
         <line num="5" count="2" type="stmt"/>
-        <line num="6" count="55" type="stmt"/>
-        <line num="10" count="55" type="stmt"/>
-        <line num="11" count="55" type="stmt"/>
-        <line num="12" count="55" type="stmt"/>
-        <line num="13" count="55" type="stmt"/>
-        <line num="15" count="55" type="stmt"/>
-        <line num="16" count="55" type="stmt"/>
-        <line num="17" count="55" type="stmt"/>
-        <line num="18" count="55" type="stmt"/>
-        <line num="19" count="55" type="stmt"/>
-        <line num="20" count="55" type="stmt"/>
-        <line num="22" count="55" type="stmt"/>
-        <line num="23" count="9" type="stmt"/>
-        <line num="26" count="9" type="stmt"/>
-        <line num="27" count="9" type="stmt"/>
-        <line num="28" count="9" type="stmt"/>
-        <line num="29" count="9" type="stmt"/>
-        <line num="30" count="7" type="cond" truecount="2" falsecount="0"/>
-        <line num="31" count="6" type="stmt"/>
-        <line num="32" count="6" type="cond" truecount="1" falsecount="1"/>
-        <line num="35" count="2" type="cond" truecount="1" falsecount="1"/>
-        <line num="36" count="2" type="cond" truecount="2" falsecount="0"/>
-        <line num="39" count="9" type="cond" truecount="2" falsecount="0"/>
-        <line num="43" count="9" type="stmt"/>
-        <line num="44" count="9" type="stmt"/>
-        <line num="45" count="9" type="stmt"/>
-        <line num="49" count="55" type="stmt"/>
-        <line num="50" count="20" type="stmt"/>
-        <line num="51" count="21" type="stmt"/>
-        <line num="52" count="21" type="cond" truecount="2" falsecount="0"/>
-        <line num="53" count="12" type="cond" truecount="2" falsecount="0"/>
-        <line num="54" count="12" type="stmt"/>
-        <line num="59" count="3" type="cond" truecount="1" falsecount="1"/>
-        <line num="63" count="1" type="stmt"/>
-        <line num="70" count="2" type="cond" truecount="1" falsecount="1"/>
+        <line num="6" count="63" type="stmt"/>
+        <line num="10" count="63" type="stmt"/>
+        <line num="11" count="63" type="stmt"/>
+        <line num="12" count="63" type="stmt"/>
+        <line num="13" count="63" type="stmt"/>
+        <line num="15" count="63" type="stmt"/>
+        <line num="16" count="63" type="stmt"/>
+        <line num="17" count="63" type="stmt"/>
+        <line num="18" count="63" type="stmt"/>
+        <line num="19" count="63" type="stmt"/>
+        <line num="20" count="63" type="stmt"/>
+        <line num="22" count="63" type="stmt"/>
+        <line num="23" count="12" type="stmt"/>
+        <line num="26" count="12" type="stmt"/>
+        <line num="27" count="12" type="stmt"/>
+        <line num="28" count="12" type="stmt"/>
+        <line num="29" count="12" type="stmt"/>
+        <line num="30" count="9" type="cond" truecount="2" falsecount="0"/>
+        <line num="31" count="8" type="stmt"/>
+        <line num="32" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="35" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="36" count="2" type="stmt"/>
+        <line num="39" count="12" type="cond" truecount="2" falsecount="0"/>
+        <line num="43" count="12" type="stmt"/>
+        <line num="44" count="12" type="stmt"/>
+        <line num="45" count="12" type="stmt"/>
+        <line num="49" count="63" type="stmt"/>
+        <line num="50" count="27" type="stmt"/>
+        <line num="51" count="29" type="stmt"/>
+        <line num="52" count="29" type="cond" truecount="2" falsecount="0"/>
+        <line num="53" count="14" type="cond" truecount="2" falsecount="0"/>
+        <line num="54" count="14" type="stmt"/>
+        <line num="59" count="4" type="cond" truecount="1" falsecount="1"/>
+        <line num="63" count="2" type="stmt"/>
+        <line num="70" count="2" type="cond" truecount="2" falsecount="0"/>
         <line num="74" count="3" type="stmt"/>
         <line num="75" count="3" type="stmt"/>
         <line num="76" count="3" type="stmt"/>
@@ -193,22 +197,22 @@
         <line num="79" count="3" type="stmt"/>
         <line num="83" count="3" type="stmt"/>
         <line num="88" count="1" type="stmt"/>
-        <line num="90" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="90" count="2" type="stmt"/>
         <line num="92" count="3" type="stmt"/>
-        <line num="96" count="55" type="cond" truecount="2" falsecount="0"/>
-        <line num="97" count="9" type="stmt"/>
-        <line num="100" count="46" type="cond" truecount="2" falsecount="0"/>
+        <line num="96" count="63" type="cond" truecount="2" falsecount="0"/>
+        <line num="97" count="12" type="stmt"/>
+        <line num="100" count="51" type="cond" truecount="2" falsecount="0"/>
         <line num="101" count="2" type="stmt"/>
-        <line num="108" count="44" type="stmt"/>
+        <line num="108" count="49" type="stmt"/>
         <line num="128" count="23" type="stmt"/>
         <line num="145" count="3" type="stmt"/>
         <line num="156" count="1" type="stmt"/>
-        <line num="160" count="132" type="stmt"/>
-        <line num="182" count="45" type="stmt"/>
+        <line num="160" count="147" type="stmt"/>
+        <line num="182" count="51" type="stmt"/>
         <line num="197" count="1" type="stmt"/>
-        <line num="201" count="89" type="stmt"/>
-        <line num="220" count="2" type="stmt"/>
-        <line num="227" count="1" type="stmt"/>
+        <line num="201" count="470" type="stmt"/>
+        <line num="220" count="3" type="stmt"/>
+        <line num="227" count="2" type="stmt"/>
       </file>
     </package>
   </project>
