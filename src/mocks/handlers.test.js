@@ -1,11 +1,17 @@
 import { http, HttpResponse } from 'msw'
 import { server } from './server.js'
-import { handlers, delay } from './handlers.js'
+import { handlers, delay, resolveLatencyMs } from './handlers.js'
 import * as store from './data.js'
 
 describe('mocks/handlers (MSW + fetch)', () => {
   test('registra handlers REST y GraphQL', () => {
     expect(handlers).toHaveLength(4)
+  })
+
+  test('resolveLatencyMs es 0 en test y 1000 fuera de test', () => {
+    expect(resolveLatencyMs('test')).toBe(0)
+    expect(resolveLatencyMs('development')).toBe(1000)
+    expect(resolveLatencyMs()).toBe(0)
   })
 
   test('GET /api/entrenamientos lista resúmenes', async () => {

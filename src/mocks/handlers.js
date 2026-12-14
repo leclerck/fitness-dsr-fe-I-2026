@@ -1,7 +1,12 @@
 import { http, HttpResponse, graphql } from 'msw'
 import * as store from './data.js'
 
-const LATENCY_MS = process.env.NODE_ENV === 'test' ? 0 : 1000
+/** Latencia de red: 0 en Jest, ~1s en el navegador. */
+export function resolveLatencyMs(nodeEnv = process.env.NODE_ENV) {
+  return nodeEnv === 'test' ? 0 : 1000
+}
+
+const LATENCY_MS = resolveLatencyMs()
 
 export function delay(ms = LATENCY_MS) {
   if (ms <= 0) return Promise.resolve()
