@@ -112,8 +112,6 @@ npm run cy:run      # solo Cypress headless (requiere servidor activo)
 
 `test:e2e` usa `dev:e2e` (`vite --host 127.0.0.1`) para que el wait del script encuentre el puerto en Windows.
 
-Capturas y videos de Cypress están en `.gitignore` (`cypress/screenshots`, `cypress/videos`).
-
 ## Estructura útil
 
 ```
